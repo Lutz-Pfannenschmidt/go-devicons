@@ -15,6 +15,8 @@ func LookupStyle(name string, isDir, isSymlink bool) icons.Style {
 		return icons.SymlinkStyle
 	}
 
+	lower := strings.ToLower(name)
+
 	if isDir {
 		if style, ok := icons.IconsByFilename[name]; ok {
 			return style
@@ -25,6 +27,16 @@ func LookupStyle(name string, isDir, isSymlink bool) icons.Style {
 			if style, ok := icons.IconsByFileExtension[ext]; ok {
 				return style
 			}
+		}
+
+		if style, ok := icons.IconsByOperatingSystem[lower]; ok {
+			return style
+		}
+		if style, ok := icons.IconsByDesktopEnvironment[lower]; ok {
+			return style
+		}
+		if style, ok := icons.IconsByWindowManager[lower]; ok {
+			return style
 		}
 
 		return icons.DirStyle
@@ -39,6 +51,16 @@ func LookupStyle(name string, isDir, isSymlink bool) icons.Style {
 		if style, ok := icons.IconsByFileExtension[ext]; ok {
 			return style
 		}
+	}
+
+	if style, ok := icons.IconsByOperatingSystem[lower]; ok {
+		return style
+	}
+	if style, ok := icons.IconsByDesktopEnvironment[lower]; ok {
+		return style
+	}
+	if style, ok := icons.IconsByWindowManager[lower]; ok {
+		return style
 	}
 
 	return icons.DefaultStyle
