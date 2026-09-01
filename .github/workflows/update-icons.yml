@@ -1,0 +1,71 @@
+name: Update Icons
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"  # Every Monday 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Clone nvim-web-devicons
+        run: git clone --depth 1 https://github.com/nvim-tree/nvim-web-devicons.git /tmp/nvim-web-devicons
+
+      - name: Generate icons
+        run: make LUA_SRC_DIR=/tmp/nvim-web-devicons/lua/nvim-web-devicons/default/
+
+      - name: Verify build
+        run: go build ./...
+
+      - name: Check for changes
+        id: changes
+        run: |
+          if git diff --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit, tag, and push
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+          git commit -m "chore(icons): auto-update from nvim-web-devicons"
+
+          # Determine next tag
+          LATEST=$(git describe --tags --abbrev=0 2>/dev/null || echo "v0.0.0")
+          NEXT=$(python3 -c "
+          import re
+          v = re.match(r'v(\d+)\.(\d+)\.(\d+)', '${LATEST}')
+          print(f'v{int(v.group(1))}.{int(v.group(2))}.{int(v.group(3))+1}')
+          ")
+
+          git tag "$NEXT"
+          git push origin main --tags
+
+      - name: Create release
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG=$(git describe --tags --abbrev=0)
+          gh release create "$TAG" --generate-notes --title "$TAG"
