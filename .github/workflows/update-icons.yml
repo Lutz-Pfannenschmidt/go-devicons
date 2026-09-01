@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "0 3 * * 1"  # Every Monday 03:00 UTC
   workflow_dispatch:
+  push:
+    tags:
+      - "v*"
 
 permissions:
   contents: write
@@ -34,6 +37,7 @@ jobs:
         run: go build ./...
 
       - name: Check for changes
+        if: github.event_name != 'push'
         id: changes
         run: |
           if git diff --quiet; then
@@ -43,7 +47,7 @@ jobs:
           fi
 
       - name: Commit, tag, and push
-        if: steps.changes.outputs.changed == 'true'
+        if: github.event_name != 'push' && steps.changes.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -63,9 +67,12 @@ jobs:
           git push origin main --tags
 
       - name: Create release
-        if: steps.changes.outputs.changed == 'true'
+        if: github.event_name == 'push' || steps.changes.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG=$(git describe --tags --abbrev=0)
-          gh release create "$TAG" --generate-notes --title "$TAG"
+          TAG="${GITHUB_REF_NAME}"
+          if [ -z "$TAG" ] || [[ ! "$TAG" =~ ^v ]]; then
+            TAG=$(git describe --tags --abbrev=0)
+          fi
+          gh release create "$TAG" --generate-notes --title "$TAG" --verify-tag
