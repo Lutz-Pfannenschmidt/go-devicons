@@ -1,3 +1,3 @@
-module github.com/epilande/go-devicons
+module github.com/Lutz-Pfannenschmidt/go-devicons
 
 go 1.23.3

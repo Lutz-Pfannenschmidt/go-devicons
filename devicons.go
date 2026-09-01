@@ -4,8 +4,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/epilande/go-devicons/internal/icons"
-	"github.com/epilande/go-devicons/internal/mapping"
+	"github.com/Lutz-Pfannenschmidt/go-devicons/internal/icons"
+	"github.com/Lutz-Pfannenschmidt/go-devicons/internal/mapping"
 )
 
 // IconForPath returns the appropriate icon for a given file system path.

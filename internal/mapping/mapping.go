@@ -4,7 +4,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/epilande/go-devicons/internal/icons"
+	"github.com/Lutz-Pfannenschmidt/go-devicons/internal/icons"
 )
 
 // LookupStyle finds the best matching Style for a given file/directory name.

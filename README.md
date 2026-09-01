@@ -21,7 +21,7 @@ This library is useful for enhancing terminal applications, file explorers, or a
 To use `go-devicons` in your Go project, install it using `go get`:
 
 ```sh
-go get github.com/epilande/go-devicons
+go get github.com/Lutz-Pfannenschmidt/go-devicons
 ```
 
 ## 🎮 Usage
@@ -53,7 +53,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/epilande/go-devicons"
+	"github.com/Lutz-Pfannenschmidt/go-devicons"
 )
 
 func main() {
@@ -102,4 +102,4 @@ func main() {
 
 ## 🌟 Acknowledgements
 
-The icon mappings used in this library are automatically generated from the Lua source files of [nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons). Full credit goes to the maintainers and contributors of that project for curating the extensive icon set.
+This project is a fork of [epilande/go-devicons](https://github.com/epilande/go-devicons). The icon mappings are automatically generated from the Lua source files of [nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons). Full credit goes to the maintainers and contributors of both projects.

@@ -6,7 +6,7 @@ import (
 	"os"
 
 	"github.com/charmbracelet/lipgloss"
-	"github.com/epilande/go-devicons"
+	"github.com/Lutz-Pfannenschmidt/go-devicons"
 )
 
 func main() {

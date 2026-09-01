@@ -4,7 +4,7 @@ go 1.23.3
 
 require (
 	github.com/charmbracelet/lipgloss v1.1.0
-	github.com/epilande/go-devicons v0.0.0-00010101000000-000000000000
+	github.com/Lutz-Pfannenschmidt/go-devicons v0.0.0-00010101000000-000000000000
 )
 
 require (
@@ -22,4 +22,4 @@ require (
 	golang.org/x/sys v0.30.0 // indirect
 )
 
-replace github.com/epilande/go-devicons => ../../
+replace github.com/Lutz-Pfannenschmidt/go-devicons => ../../
