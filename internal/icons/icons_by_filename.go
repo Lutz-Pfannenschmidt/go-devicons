@@ -147,7 +147,7 @@ var IconsByFilename = map[string]Style{
 	"lxde-rc.xml": {Icon: "", Color: "#909090"},
 	"lxqt.conf": {Icon: "", Color: "#0192D3"},
 	"makefile": {Icon: "", Color: "#6D8086"},
-	"mix.lock": {Icon: "", Color: "#A074C4"},
+	"mix.lock": {Icon: "", Color: "#B88CD9"},
 	"mpv.conf": {Icon: "", Color: "#3B1342"},
 	"next.config.cjs": {Icon: "", Color: "#FFFFFF"},
 	"next.config.js": {Icon: "", Color: "#FFFFFF"},
