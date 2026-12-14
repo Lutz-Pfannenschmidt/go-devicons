@@ -21,6 +21,7 @@ var IconsByFilename = map[string]Style{
 	".env": {Icon: "", Color: "#FAF743"},
 	".eslintignore": {Icon: "", Color: "#4B32C3"},
 	".eslintrc": {Icon: "", Color: "#4B32C3"},
+	".fennelrc": {Icon: "", Color: "#FFF3D7"},
 	".git-blame-ignore-revs": {Icon: "", Color: "#F54D27"},
 	".gitattributes": {Icon: "", Color: "#F54D27"},
 	".gitconfig": {Icon: "", Color: "#F54D27"},
